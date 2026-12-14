@@ -65,6 +65,7 @@ You **MUST** consider the user input before proceeding (if not empty).
 
 3. **Execute plan workflow**: Follow the structure in IMPL_PLAN template to:
    - Fill Technical Context (mark unknowns as "NEEDS CLARIFICATION")
+   - Classify applicable failure scenarios using all four error-handling categories in the plan template. Define responses, state changes, logging, recovery and alerting as applicable; give a reason for any category that does not apply. Do not stop at "log the error".
    - Fill Constitution Check section from constitution
    - Evaluate gates (ERROR if violations unjustified)
    - Phase 0: Generate research.md (resolve all NEEDS CLARIFICATION)
@@ -151,6 +152,7 @@ Command ends after Phase 1 design. Report branch, IMPL_PLAN path, and generated 
 
 3. **Create quickstart validation guide** → `quickstart.md`:
    - Document runnable validation scenarios that prove the feature works end-to-end
+   - Include applicable failure scenarios from the plan, with expected caller responses and state/recovery outcomes
    - Include prerequisites, setup commands, test/run commands, and expected outcomes
    - Use links or references to contracts and data model details instead of duplicating them
    - Do not include full implementation code, model/service/controller bodies, migrations, or complete test suites

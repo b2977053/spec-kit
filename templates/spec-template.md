@@ -76,7 +76,7 @@
 -->
 
 - What happens when [boundary condition]?
-- How does system handle [error scenario]?
+- How does the system respond to [error scenario], and what happens to the user's data or operation?
 
 ## Requirements *(mandatory)*
 
@@ -91,7 +91,7 @@
 - **FR-002**: System MUST [specific capability, e.g., "validate email addresses"]
 - **FR-003**: Users MUST be able to [key interaction, e.g., "reset their password"]
 - **FR-004**: System MUST [data requirement, e.g., "persist user preferences"]
-- **FR-005**: System MUST [behavior, e.g., "log all security events"]
+- **FR-005**: System MUST [observable failure behavior, e.g., "reject invalid orders without creating a reservation"]
 
 *Example of marking unclear requirements:*
 

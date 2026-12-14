@@ -75,6 +75,7 @@ You **MUST** consider the user input before proceeding (if not empty).
    - If contracts/ exists: Map interface contracts to user stories
    - If research.md exists: Extract decisions for setup tasks
    - Generate tasks organized by user story (see Task Generation Rules below)
+   - Carry applicable error-handling and recovery decisions from plan.md into implementation tasks, including state changes, caller responses, logging, and alerting or supervision dependencies. Include failure-path test tasks when tests are requested.
    - Generate dependency graph showing user story completion order
    - Create parallel execution examples per user story
    - Validate task completeness (each user story has all needed tasks, independently testable)

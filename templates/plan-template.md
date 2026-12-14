@@ -36,6 +36,29 @@
 
 **Scale/Scope**: [domain-specific, e.g., 10k users, 1M LOC, 50 screens or NEEDS CLARIFICATION]
 
+## Error Handling and Recovery
+
+<!--
+  ACTION REQUIRED: Classify the feature's relevant failure scenarios in all four
+  categories below. Replace the prompts with concrete decisions; mark a category
+  not applicable only with a reason. "Log the error" alone is never sufficient.
+  Specify the operation, trigger, response to the caller, state and side effects,
+  log severity, and validation scenario for each applicable failure.
+-->
+
+| Category | Required design decisions |
+|----------|---------------------------|
+| Transient errors | Identify retryable failures (e.g., network timeout or deadlock). Use bounded exponential backoff with jitter or a circuit breaker; define timeouts, limits, and exhaustion/open-circuit behavior. Log warnings. Preserve state while retrying; use fallback or propagate failure when recovery is exhausted. Define idempotency, rollback, or reconciliation for uncertain outcomes before retrying side effects. |
+| Permanent infrastructure errors | Identify non-retryable configuration, credential, connection, or storage failures. Fail the affected operation fast without blind retries, define its resulting state and caller error, log at error/fatal level, and define an actionable alert and its operational recipient. |
+| Fatal / panics | Identify failures that make process state unsafe (e.g., memory corruption or inconsistent core state). Stop using the affected state and safely terminate the process rather than continue. Specify best-effort fatal diagnostics and the external supervisor's restart and recovery behavior, including what happens if no supervisor is available. |
+| Validation / domain errors | Identify invalid inputs and violated business rules. Reject them without business-state changes or terminating the service; define a readable caller diagnostic and stable error code (e.g., HTTP 4xx where applicable), plus info/warning audit logging. |
+
+For each applicable scenario, define observable checks for the response and
+state transition, including recovery exhaustion and negative paths. Do not log
+secrets or sensitive input; distinguish logs from alerts. If a capability such
+as alerting or process supervision is not available, record the deployment
+dependency and unresolved decision rather than claiming it exists.
+
 ## Constitution Check
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*

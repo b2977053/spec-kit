@@ -22,6 +22,35 @@ When components expose interfaces to external consumers, use
 agree on their observable obligations before implementing each side. This
 applies regardless of architecture or repository layout.
 
+## Design error handling and recovery
+
+An error-handling design must describe the system's response and state, not
+just say "log the error". The implementation plan template prompts you to
+classify relevant failures in four categories and explain why any category
+does not apply:
+
+| Category | Response and state | Diagnostics |
+| --- | --- | --- |
+| Transient | For retryable failures such as a timeout or deadlock, use bounded exponential backoff with jitter or a circuit breaker. Preserve state during retries; on exhaustion or an open circuit, fall back or propagate the failure. | Warning log. |
+| Permanent infrastructure | For failures such as invalid configuration, expired credentials, or a full disk, fail the affected operation fast; do not blindly retry. Specify the resulting state and caller error. | Error/fatal log and an actionable alert to operations. |
+| Fatal / panics | When core state is unsafe, stop using it and safely terminate the process rather than continue with potentially corrupted data. Specify recovery and restart by an external supervisor. | Best-effort fatal log before termination. |
+| Validation / domain | Reject invalid input or business-rule violations without changing business state or stopping the service. Return a readable diagnostic and stable error code, such as an HTTP 4xx where appropriate. | Info/warning log for audit and tracing. |
+
+Set retry and timeout limits, and make retries safe through idempotency,
+rollback, or reconciliation when a side effect's outcome is unknown. A circuit
+breaker needs explicit open and recovery behavior; it does not itself guarantee
+a retry. Fatal logging and supervised restarts depend on the execution
+environment and cannot be guaranteed after every crash. Identify the alert
+destination, operational owner, and supervisor, or record the missing
+deployment dependency. Do not include secrets or sensitive input in logs or
+diagnostics.
+
+Carry these decisions into implementation tasks and validation scenarios:
+check the caller response, persisted state, and recovery or escalation for
+each relevant failure, including exhausted retries. These are design
+requirements for the feature being planned, not a claim that the Specify CLI
+already provides an alerting service or supervisor.
+
 ## Development Phases
 
 | Phase | Focus | Key Activities |
